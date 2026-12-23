@@ -306,367 +306,286 @@ places.forEach(place => {
 // DAY-WISE TRIP PLANNER
 
 
-const destinationPlans = {
+
+// MAHARASHTRA DESTINATION-WISE ATTRACTIONS
+const destinationAttractions = {
   "Mahabaleshwar": [
-    {
-      morning: "Venna Lake – boating and lakeside sightseeing. Visit Wilson Point for beautiful mountain views.",
-      afternoon: "Visit Mapro Garden, enjoy local strawberries and explore the nearby viewpoints.",
-      evening: "Visit Elephant's Head Point and enjoy the sunset at a scenic viewpoint."
-    },
-    {
-      morning: "Explore Arthur's Seat and nearby viewpoints.",
-      afternoon: "Visit Lingmala Waterfall (season permitting) and enjoy the surrounding nature.",
-      evening: "Explore Mahabaleshwar Market and try local food."
-    }
+    "Venna Lake", "Wilson Point", "Arthur's Seat",
+    "Mapro Garden", "Elephant's Head Point", "Bombay Point",
+    "Lingmala Waterfall", "Mahabaleshwar Temple",
+    "Connaught Peak", "Kate's Point", "Lodwick Point",
+    "Falkland Point", "Old Mahabaleshwar", "Krishnabai Temple"
   ],
 
   "Panchgani": [
-    {
-      morning: "Visit Table Land and enjoy the panoramic valley views.",
-      afternoon: "Explore Parsi Point and Sydney Point.",
-      evening: "Visit the local market and enjoy the sunset."
-    }
+    "Table Land", "Sydney Point", "Parsi Point",
+    "Devrai Art Village", "Mapro Garden", "Rajpuri Caves",
+    "Dhom Dam Viewpoint", "Bhilar Book Village",
+    "Sherbaug", "Panchgani Market"
   ],
 
   "Lonavala": [
-    {
-      morning: "Visit Bhushi Dam area (season permitting) and Tiger Point.",
-      afternoon: "Explore Karla Caves and nearby attractions.",
-      evening: "Visit Lonavala Market and try famous chikki."
-    },
-    {
-      morning: "Visit Lohagad Fort. Check weather and trekking conditions.",
-      afternoon: "Explore Bhaja Caves and the surrounding area.",
-      evening: "Enjoy the scenic views around Lonavala."
-    }
+    "Tiger's Leap", "Bhushi Dam", "Lohagad Fort",
+    "Karla Caves", "Bhaja Caves", "Pawna Lake",
+    "Rajmachi Fort", "Ryewood Park", "Lion's Point",
+    "Visapur Fort", "Tikona Fort", "Kune Falls"
   ],
 
   "Khandala": [
-    {
-      morning: "Visit Duke's Nose viewpoint and enjoy the mountain scenery.",
-      afternoon: "Explore Kune Falls area, subject to access and seasonal conditions.",
-      evening: "Visit Sunset Point and enjoy the valley views."
-    }
+    "Duke's Nose", "Kune Falls", "Tiger's Leap",
+    "Amrutanjan Point", "Rajmachi Point",
+    "Shooting Point", "Reversing Station",
+    "Khandala Lake", "Sunset Point"
   ],
 
   "Matheran": [
-    {
-      morning: "Explore Charlotte Lake and nearby nature trails.",
-      afternoon: "Visit Echo Point and Panorama Point.",
-      evening: "Explore the market and enjoy sunset views from a permitted viewpoint."
-    }
-  ],
-
-  "Bhandardara": [
-    {
-      morning: "Visit Arthur Lake and enjoy the peaceful surroundings.",
-      afternoon: "Explore Wilson Dam and nearby scenic locations.",
-      evening: "Enjoy sunset near the lakeside."
-    },
-    {
-      morning: "Visit Randha Falls during the suitable season.",
-      afternoon: "Explore Umbrella Falls when flowing and accessible.",
-      evening: "Enjoy the mountain and lake scenery."
-    }
-  ],
-
-  "Amboli": [
-    {
-      morning: "Explore Amboli Waterfall during the monsoon season.",
-      afternoon: "Visit Hiranyakeshi Temple and the surrounding nature.",
-      evening: "Visit Sunset Point and enjoy the hill views."
-    }
-  ],
-
-  "Chikhaldara": [
-    {
-      morning: "Visit Bhimkund and scenic viewpoints.",
-      afternoon: "Explore Panchbol Point and nearby nature spots.",
-      evening: "Visit Sunset Point and enjoy the mountain scenery."
-    }
+    "Charlotte Lake", "Panorama Point", "Echo Point",
+    "Louisa Point", "Alexander Point", "One Tree Hill",
+    "King George Point", "Porcupine Point",
+    "Monkey Point", "Matheran Market"
   ],
 
   "Alibaug": [
-    {
-      morning: "Visit Alibaug Beach and enjoy the coastal scenery.",
-      afternoon: "Explore Kolaba Fort, subject to safe access and tide timings.",
-      evening: "Enjoy sunset at Alibaug Beach and explore the local market."
-    },
-    {
-      morning: "Visit Nagaon Beach.",
-      afternoon: "Explore Kihim Beach and nearby coastal attractions.",
-      evening: "Enjoy a peaceful evening by the sea."
-    }
+    "Alibaug Beach", "Kolaba Fort", "Varsoli Beach",
+    "Nagaon Beach", "Kashid Beach", "Akshi Beach",
+    "Kihim Beach", "Kanakeshwar Temple",
+    "Revdanda Fort", "Alibaug Market"
   ],
 
   "Ganpatipule": [
-    {
-      morning: "Visit Ganpatipule Ganpati Temple.",
-      afternoon: "Enjoy Ganpatipule Beach and explore Prachin Konkan Museum.",
-      evening: "Enjoy the sunset and coastal views."
-    }
+    "Ganpatipule Beach", "Ganpatipule Temple",
+    "Prachin Konkan Museum", "Aare Ware Beach",
+    "Malgund", "Jaigad Fort", "Jaigad Lighthouse",
+    "Bhandarpule Beach"
   ],
 
   "Tarkarli": [
-    {
-      morning: "Visit Tarkarli Beach and enjoy the beautiful coastline.",
-      afternoon: "Explore Sindhudurg Fort. Check boat availability and sea conditions.",
-      evening: "Enjoy sunset at Devbag Beach."
-    }
+    "Tarkarli Beach", "Devbag Beach", "Tsunami Island",
+    "Sindhudurg Fort", "Malvan Beach", "Rock Garden",
+    "Deobagh Sangam", "Achara Beach"
   ],
 
   "Diveagar": [
-    {
-      morning: "Explore Diveagar Beach.",
-      afternoon: "Visit nearby Shrivardhan and Harihareshwar if transport and time permit.",
-      evening: "Enjoy the peaceful beach and sunset."
-    }
+    "Diveagar Beach", "Suvarna Ganesh Temple",
+    "Rupnarayan Temple", "Harihareshwar Beach",
+    "Shrivardhan Beach", "Kondivali Beach"
   ],
 
   "Harihareshwar": [
-    {
-      morning: "Visit Harihareshwar Temple.",
-      afternoon: "Explore Harihareshwar Beach and nearby coastal scenery.",
-      evening: "Enjoy sunset views near the beach."
-    }
+    "Harihareshwar Temple", "Harihareshwar Beach",
+    "Pradakshina Path", "Shrivardhan Beach",
+    "Diveagar Beach", "Bankot Fort"
   ],
 
   "Murud-Janjira": [
-    {
-      morning: "Visit Murud Beach.",
-      afternoon: "Explore Murud-Janjira Sea Fort by an available authorised boat service.",
-      evening: "Enjoy the coastal sunset and local food."
-    }
+    "Murud Beach", "Murud-Janjira Fort",
+    "Garambi Falls", "Kashid Beach",
+    "Phansad Wildlife Sanctuary", "Nandgaon Beach"
   ],
 
   "Mumbai": [
-    {
-      morning: "Visit Gateway of India and Chhatrapati Shivaji Maharaj Vastu Sangrahalaya.",
-      afternoon: "Explore Marine Drive and Girgaon Chowpatty.",
-      evening: "Enjoy the sunset at Marine Drive and explore the city."
-    },
-    {
-      morning: "Visit Siddhivinayak Temple.",
-      afternoon: "Explore Bandra Fort and Bandstand.",
-      evening: "Visit Juhu Beach and enjoy local street food."
-    }
+    "Gateway of India", "Marine Drive", "Juhu Beach",
+    "Siddhivinayak Temple", "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    "Haji Ali Dargah", "Sanjay Gandhi National Park",
+    "Elephanta Caves", "Bandra Bandstand",
+    "Hanging Gardens", "Worli Sea Face", "Girgaon Chowpatty"
   ],
 
   "Pune": [
-    {
-      morning: "Visit Shaniwar Wada and Lal Mahal.",
-      afternoon: "Explore Aga Khan Palace and nearby attractions.",
-      evening: "Visit Saras Baug and enjoy local food."
-    },
-    {
-      morning: "Visit Sinhagad Fort. Start early and check weather.",
-      afternoon: "Explore Khadakwasla Dam area.",
-      evening: "Return to Pune and explore the local market."
-    }
+    "Shaniwar Wada", "Aga Khan Palace", "Sinhagad Fort",
+    "Dagdusheth Ganpati Temple", "Saras Baug",
+    "Raja Dinkar Kelkar Museum", "Parvati Hill",
+    "Khadakwasla Dam", "Lal Mahal", "Pataleshwar Cave",
+    "National War Memorial", "Pune Okayama Friendship Garden"
   ],
 
   "Nashik": [
-    {
-      morning: "Visit Trimbakeshwar Jyotirlinga Temple.",
-      afternoon: "Explore Panchavati and Ramkund.",
-      evening: "Visit Godavari riverfront and local market."
-    }
+    "Trimbakeshwar Temple", "Panchavati", "Ramkund",
+    "Sita Gufa", "Pandavleni Caves", "Anjaneri",
+    "Gangapur Dam", "Kalaram Temple",
+    "Muktidham Temple", "Someshwar Waterfall"
   ],
 
   "Nagpur": [
-    {
-      morning: "Visit Deekshabhoomi.",
-      afternoon: "Explore Futala Lake and Maharaj Bagh.",
-      evening: "Enjoy local food and explore the city."
-    }
-  ],
-
-  "Pandharpur": [
-    {
-      morning: "Visit Shri Vitthal-Rukmini Temple. Check darshan arrangements.",
-      afternoon: "Explore the Chandrabhaga River area and nearby temples.",
-      evening: "Visit the local market and enjoy the spiritual atmosphere."
-    }
-  ],
-
-  "Shirdi": [
-    {
-      morning: "Visit Shri Sai Baba Samadhi Temple.",
-      afternoon: "Explore Dwarkamai and Chavadi.",
-      evening: "Visit nearby temple attractions and local market."
-    }
-  ],
-
-  "Tuljapur": [
-    {
-      morning: "Visit Shri Tulja Bhavani Temple.",
-      afternoon: "Explore the nearby temple surroundings and local attractions.",
-      evening: "Explore Tuljapur town and local market."
-    }
-  ],
-
-  "Akkalkot": [
-    {
-      morning: "Visit Shri Swami Samarth Maharaj Temple.",
-      afternoon: "Explore Vatavruksha Mandir and nearby spiritual places.",
-      evening: "Visit the local market."
-    }
-  ],
-
-  "Trimbakeshwar": [
-    {
-      morning: "Visit Trimbakeshwar Jyotirlinga Temple.",
-      afternoon: "Explore Kushavarta Kund and nearby attractions.",
-      evening: "Enjoy the peaceful surroundings of Trimbak."
-    }
-  ],
-
-  "Kolhapur Mahalaxmi": [
-    {
-      morning: "Visit Shri Mahalaxmi Ambabai Temple.",
-      afternoon: "Explore New Palace Museum and Rankala Lake.",
-      evening: "Visit the local market and try Kolhapuri food."
-    }
-  ],
-
-  "Raigad Fort": [
-    {
-      morning: "Explore Raigad Fort and its historic structures.",
-      afternoon: "Visit Takmak Tok and other accessible fort attractions.",
-      evening: "Return safely before it gets dark."
-    }
-  ],
-
-  "Sinhagad Fort": [
-    {
-      morning: "Explore Sinhagad Fort and its historic landmarks.",
-      afternoon: "Enjoy local food and visit nearby viewpoints.",
-      evening: "Return towards Pune before dark."
-    }
-  ],
-
-  "Pratapgad Fort": [
-    {
-      morning: "Explore Pratapgad Fort and its historical landmarks.",
-      afternoon: "Visit Bhavani Temple and nearby fort attractions.",
-      evening: "Return towards Mahabaleshwar."
-    }
-  ],
-
-  "Shivneri Fort": [
-    {
-      morning: "Explore Shivneri Fort and Shiv Janmasthan.",
-      afternoon: "Visit the fort's historical landmarks and viewpoints.",
-      evening: "Return towards Junnar."
-    }
-  ],
-
-  "Lohagad Fort": [
-    {
-      morning: "Start early and explore Lohagad Fort.",
-      afternoon: "Visit the fort's historic structures and scenic viewpoints.",
-      evening: "Return safely before sunset."
-    }
-  ],
-
-  "Panhala Fort": [
-    {
-      morning: "Explore Panhala Fort and its historical landmarks.",
-      afternoon: "Visit Sajja Kothi and nearby fort attractions.",
-      evening: "Enjoy the hill views and explore the local area."
-    }
-  ],
-
-  "Ajanta Caves": [
-    {
-      morning: "Explore the ancient Ajanta Caves and Buddhist paintings.",
-      afternoon: "Visit the remaining cave sections and museum area.",
-      evening: "Return towards your accommodation."
-    }
-  ],
-
-  "Ellora Caves": [
-    {
-      morning: "Explore the famous Kailasa Temple at Ellora.",
-      afternoon: "Visit other accessible Buddhist, Hindu and Jain caves.",
-      evening: "Return towards Chhatrapati Sambhajinagar."
-    }
-  ],
-
-  "Elephanta Caves": [
-    {
-      morning: "Take the authorised ferry to Elephanta Island.",
-      afternoon: "Explore Elephanta Caves and the island attractions.",
-      evening: "Return to Mumbai by ferry."
-    }
-  ],
-
-  "Thoseghar Waterfall": [
-    {
-      morning: "Visit Thoseghar Waterfall viewpoint.",
-      afternoon: "Explore the surrounding nature and nearby scenic spots.",
-      evening: "Return towards Satara before dark."
-    }
-  ],
-
-  "Vajrai Waterfall": [
-    {
-      morning: "Visit the Vajrai Waterfall viewpoint.",
-      afternoon: "Explore nearby Kas Plateau and nature surroundings.",
-      evening: "Return safely before dark."
-    }
-  ],
-
-  "Kaas Plateau": [
-    {
-      morning: "Explore the seasonal flower trails at Kaas Plateau.",
-      afternoon: "Visit nearby Kaas Lake and scenic viewpoints.",
-      evening: "Return towards Satara."
-    }
+    "Deekshabhoomi", "Zero Mile Stone", "Futala Lake",
+    "Ambazari Lake", "Maharajbagh Zoo", "Dragon Palace Temple",
+    "Sitabuldi Fort", "Raman Science Centre",
+    "Gorewada Lake", "Seminary Hill"
   ],
 
   "Chhatrapati Sambhajinagar": [
-    {
-      morning: "Visit Bibi Ka Maqbara.",
-      afternoon: "Explore Panchakki and nearby historical attractions.",
-      evening: "Explore the city market and local food."
-    }
+    "Bibi Ka Maqbara", "Panchakki", "Daulatabad Fort",
+    "Ellora Caves", "Ajanta Caves", "Grishneshwar Temple",
+    "Siddharth Garden", "Salim Ali Lake",
+    "Aurangabad Caves", "Goga Baba Hill"
   ],
 
   "Kolhapur": [
-    {
-      morning: "Visit Mahalaxmi Ambabai Temple.",
-      afternoon: "Explore New Palace and Rankala Lake.",
-      evening: "Enjoy Kolhapuri food and shopping."
-    }
+    "Mahalaxmi Temple", "New Palace", "Rankala Lake",
+    "Jyotiba Temple", "Panhala Fort", "Town Hall Museum",
+    "Shalini Palace", "Radhanagari Dam",
+    "Kaneri Math", "Bhavani Mandap"
+  ],
+
+  "Raigad Fort": [
+    "Raigad Fort", "Maha Darwaja", "Raj Bhavan",
+    "Takmak Tok", "Hirakani Buruj", "Jagdishwar Temple",
+    "Shivaji Maharaj Samadhi", "Gangasagar Lake"
+  ],
+
+  "Sinhagad Fort": [
+    "Sinhagad Fort", "Tanaji Kada", "Kalyan Darwaja",
+    "Pune Darwaja", "Dev Take", "Amruteshwar Temple",
+    "Fort Viewpoints"
+  ],
+
+  "Pratapgad Fort": [
+    "Pratapgad Fort", "Bhavani Temple",
+    "Shivaji Maharaj Statue", "Afzal Khan Tomb Area",
+    "Upper Fort", "Lower Fort", "Fort Viewpoints"
+  ],
+
+  "Shivneri Fort": [
+    "Shivneri Fort", "Shiv Janmasthan",
+    "Badami Talav", "Ganga-Jamuna Water Springs",
+    "Ambarkhana", "Kadelot Point"
+  ],
+
+  "Lohagad Fort": [
+    "Lohagad Fort", "Vinchu Kata",
+    "Ganesh Darwaja", "Maha Darwaja",
+    "Laxmi Kothi", "Pawna Lake Viewpoint"
+  ],
+
+  "Panhala Fort": [
+    "Panhala Fort", "Sajja Kothi", "Teen Darwaja",
+    "Andhar Bavadi", "Ambabai Temple",
+    "Sambhaji Temple", "Tabak Udyan"
+  ],
+
+  "Ajanta Caves": [
+    "Ajanta Cave 1", "Ajanta Cave 2", "Ajanta Cave 16",
+    "Ajanta Cave 17", "Ajanta Cave 19",
+    "Ajanta Cave 26", "Ajanta Viewpoint",
+    "Ajanta Visitor Centre"
+  ],
+
+  "Ellora Caves": [
+    "Kailasa Temple", "Ellora Cave 10", "Ellora Cave 12",
+    "Ellora Cave 16", "Ellora Cave 21",
+    "Ellora Cave 29", "Jain Caves",
+    "Grishneshwar Temple"
+  ],
+
+  "Elephanta Caves": [
+    "Elephanta Main Cave", "Trimurti Sculpture",
+    "Shiva Parvati Sculpture", "Elephanta Island",
+    "Stupa Hill", "Elephanta Museum"
+  ],
+
+  "Shirdi": [
+    "Sai Baba Samadhi Mandir", "Dwarkamai",
+    "Chavadi", "Gurusthan", "Lendi Baug",
+    "Khandoba Temple", "Dixit Wada Museum"
+  ],
+
+  "Pandharpur": [
+    "Vitthal Rukmini Temple", "Chandrabhaga River",
+    "Pundalik Temple", "Vishnupad Temple",
+    "Kaikadi Maharaj Math", "ISKCON Pandharpur"
+  ],
+
+  "Tuljapur": [
+    "Tulja Bhavani Temple", "Ghatshila Temple",
+    "Kallol Tirth", "Chintamani Temple",
+    "Papanashi Tirth"
+  ],
+
+  "Akkalkot": [
+    "Vatavruksha Swami Samarth Temple",
+    "Swami Samarth Samadhi Math", "Akkalkot Palace",
+    "Khandoba Temple", "Local Temple Area"
+  ],
+
+  "Trimbakeshwar": [
+    "Trimbakeshwar Temple", "Kushavarta Kund",
+    "Brahmagiri Hills", "Gangadwar",
+    "Anjaneri Hills", "Neel Parvat"
+  ],
+
+  "Kolhapur Mahalaxmi": [
+    "Mahalaxmi Ambabai Temple", "Bhavani Mandap",
+    "Rankala Lake", "New Palace",
+    "Town Hall Museum", "Shalini Palace"
+  ],
+
+  "Thoseghar Waterfall": [
+    "Thoseghar Waterfall", "Chalkewadi Windmill Farm",
+    "Kaas Lake", "Kaas Plateau",
+    "Sajjangad Fort", "Satara Viewpoints"
+  ],
+
+  "Vajrai Waterfall": [
+    "Vajrai Waterfall", "Kas Lake",
+    "Kaas Plateau", "Bamnoli",
+    "Satara Nature Viewpoints"
+  ],
+
+  "Kaas Plateau": [
+    "Kaas Plateau", "Kaas Lake",
+    "Thoseghar Waterfall", "Bamnoli",
+    "Sajjangad Fort", "Satara"
+  ],
+
+  "Bhandardara": [
+    "Arthur Lake", "Wilson Dam", "Randha Falls",
+    "Umbrella Falls", "Amruteshwar Temple",
+    "Ratangad Fort", "Kalsubai Viewpoint"
+  ],
+
+  "Amboli": [
+    "Amboli Waterfall", "Hiranyakeshi Temple",
+    "Nangarta Falls", "Mahadev Gad",
+    "Sunset Point", "Kavlesad Point"
+  ],
+
+  "Chikhaldara": [
+    "Bhimkund", "Gawilgad Fort", "Panchbol Point",
+    "Devi Point", "Prospect Point",
+    "Melghat Tiger Reserve", "Bir Lake"
   ]
 };
 
 
-// NEW DAY-WISE PLAN FUNCTION
-
+// GENERATE 10-DAY UNIQUE DAILY SCHEDULES
 function generatePlan() {
   const days = Number(document.getElementById("days").value);
   const startDate = document.getElementById("startDate").value;
 
   const selected = [
-    ...document.querySelectorAll(
-      'input[name="destination"]:checked'
-    )
+    ...document.querySelectorAll('input[name="destination"]:checked')
   ].map(input => input.value);
 
   if (!startDate) {
-    alert("Please select your trip start date.");
+    alert("Please select your start date.");
     return;
   }
 
-  if (!Number.isInteger(days) || days < 1 || days > 365) {
-    alert("Enter trip days between 1 and 365.");
+  if (!Number.isInteger(days) || days < 1 || days > 10) {
+    alert("Please select 1 to 10 days.");
     return;
   }
 
-  if (selected.length === 0) {
-    alert("Please select at least one destination.");
+  if (selected.length !== 1) {
+    alert("Please select only ONE destination for its local day-wise plan.");
+    return;
+  }
+
+  const placeName = selected[0];
+  const attractions = destinationAttractions[placeName];
+
+  if (!attractions || attractions.length < 3) {
+    alert("Plan is not available for this destination yet.");
     return;
   }
 
@@ -674,64 +593,64 @@ function generatePlan() {
   itinerary.innerHTML = "";
 
   const heading = document.createElement("h2");
-  heading.textContent = "🌅 Your Maharashtra Day-wise Trip Plan";
+  heading.textContent = "🌅 " + placeName + " – " + days + " Day Trip Plan";
   itinerary.appendChild(heading);
 
-  const visitCount = {};
+  const usedCombinations = new Set();
 
   for (let i = 0; i < days; i++) {
-    const placeName = selected[i % selected.length];
+    // Select a different combination for every day
+    let startIndex = (i * 3) % attractions.length;
 
-    visitCount[placeName] = (visitCount[placeName] || 0) + 1;
+    let morningPlace = attractions[startIndex];
+    let afternoonPlace = attractions[(startIndex + 1) % attractions.length];
+    let eveningPlace = attractions[(startIndex + 2) % attractions.length];
 
-    const planList = destinationPlans[placeName];
+    // Change combination if it has already been used
+    let attempt = 0;
+    while (
+      usedCombinations.has(
+        morningPlace + "|" + afternoonPlace + "|" + eveningPlace
+      ) && attempt < attractions.length
+    ) {
+      startIndex = (startIndex + 1) % attractions.length;
+      morningPlace = attractions[startIndex];
+      afternoonPlace = attractions[(startIndex + 1) % attractions.length];
+      eveningPlace = attractions[(startIndex + 2) % attractions.length];
+      attempt++;
+    }
 
-    const plan = planList
-      ? planList[(visitCount[placeName] - 1) % planList.length]
-      : {
-          morning: "Visit " + placeName + " and explore its main attractions.",
-          afternoon: "Explore nearby sightseeing places and enjoy local food.",
-          evening: "Visit a nearby viewpoint or local market and enjoy the evening."
-        };
+    usedCombinations.add(
+      morningPlace + "|" + afternoonPlace + "|" + eveningPlace
+    );
 
     const date = new Date(startDate + "T12:00:00");
     date.setDate(date.getDate() + i);
-
-    const formattedDate = date.toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
 
     const card = document.createElement("div");
     card.className = "day-card";
 
     const title = document.createElement("h3");
-    title.textContent = "Day " + (i + 1) + " – " + placeName;
+    title.textContent = "📅 Day " + (i + 1) + " – " + placeName;
 
     const dateText = document.createElement("p");
-    dateText.textContent = "📅 " + formattedDate;
+    dateText.textContent = date.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
 
     const morning = document.createElement("p");
-    morning.innerHTML = "<strong>🌅 MORNING (8 AM – 12 PM)</strong><br>";
-
-    const morningText = document.createElement("span");
-    morningText.textContent = plan.morning;
-    morning.appendChild(morningText);
+    morning.innerHTML = "<strong>🌅 Morning</strong><br>";
+    morning.appendChild(document.createTextNode(morningPlace));
 
     const afternoon = document.createElement("p");
-    afternoon.innerHTML = "<strong>☀️ AFTERNOON (12 PM – 4 PM)</strong><br>";
-
-    const afternoonText = document.createElement("span");
-    afternoonText.textContent = plan.afternoon;
-    afternoon.appendChild(afternoonText);
+    afternoon.innerHTML = "<strong>☀️ Afternoon</strong><br>";
+    afternoon.appendChild(document.createTextNode(afternoonPlace));
 
     const evening = document.createElement("p");
-    evening.innerHTML = "<strong>🌇 EVENING (4 PM – 8 PM)</strong><br>";
-
-    const eveningText = document.createElement("span");
-    eveningText.textContent = plan.evening;
-    evening.appendChild(eveningText);
+    evening.innerHTML = "<strong>🌇 Evening</strong><br>";
+    evening.appendChild(document.createTextNode(eveningPlace));
 
     const mapLink = document.createElement("a");
     mapLink.textContent = "📍 View " + placeName + " on Google Maps";
@@ -741,38 +660,13 @@ function generatePlan() {
     mapLink.target = "_blank";
     mapLink.rel = "noopener";
 
-    card.append(
-      title,
-      dateText,
-      morning,
-      afternoon,
-      evening,
-      mapLink
-    );
-
+    card.append(title, dateText, morning, afternoon, evening, mapLink);
     itinerary.appendChild(card);
   }
 
   itinerary.scrollIntoView({ behavior: "smooth" });
 }
 
-
-// CONTACT ME
-
-function openContact() {
-  document.getElementById("contactModal").style.display = "flex";
-}
-
-function closeContact() {
-  document.getElementById("contactModal").style.display = "none";
-}
-
-window.onclick = function(event) {
-  const modal = document.getElementById("contactModal");
-  if(event.target === modal) {
-    closeContact();
-  }
-};
 
 // PAYMENT OPTION
 
@@ -924,3 +818,20 @@ document.getElementById("passengerForm").addEventListener(
     document.getElementById("passengerForm").reset();
   }
 );
+window.openContact = function () {
+  const modal = document.getElementById("contactModal");
+
+  if (modal) {
+    modal.style.display = "flex";
+  } else {
+    alert("Contact section not found. Please check index.html.");
+  }
+};
+
+window.closeContact = function () {
+  const modal = document.getElementById("contactModal");
+
+  if (modal) {
+    modal.style.display = "none";
+  }
+};
