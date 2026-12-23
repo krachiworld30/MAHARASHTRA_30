@@ -482,3 +482,38 @@ footer {
   margin-top: 12px;
   text-decoration: none;
 }
+.contact-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,0.65);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.contact-box {
+  background: white;
+  color: #333;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  position: relative;
+}
+
+.contact-box h2 {
+  color: #e66b24;
+}
+
+.close-contact {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
