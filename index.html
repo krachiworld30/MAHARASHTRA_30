@@ -4,193 +4,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRACHI WORLD | Explore India</title>
+  <title>Maharashtra Tourism | Maharashtra Darshan</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#home">✈ KRACHI WORLD</a>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <nav id="nav">
-    <a href="#home">Home</a><a href="#plan">Plan</a>
-    <a href="#picks">AI Picks</a><a href="#explore">Explore</a>
-    <a href="#itinerary">Itinerary</a><a href="#weather">Weather</a>
-    <a href="#map">Map</a><a href="#budget">Budget</a>
-    <a href="#hotels">Hotels</a><a href="#food">Food</a>
-    <a href="#chatbot">Chatbot</a><a href="#trips">My Trips</a>
+
+<header class="navbar">
+  <h2>🌅 Maharashtra Tourism</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#explore">Explore Places</a>
+    <a href="#planner">Trip Planner</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <section id="home" class="hero">
   <div class="hero-content">
-    <span class="tag">✦ YOUR JOURNEY, YOUR STORY ✦</span>
-    <h1>KRACHI <span>WORLD</span></h1>
-    <h2>Explore India. Discover Yourself.</h2>
-    <p>Your colourful travel companion to discover beautiful places, plan trips and create unforgettable memories.</p>
-    <a class="btn" href="#plan">Plan My Trip ✈</a>
-    <a class="btn btn-light" href="#explore">Explore India</a>
+    <p class="welcome">WELCOME TO</p>
+    <h1>MAHARASHTRA DARSHAN</h1>
+    <h3>One State, Thousands of Stories</h3>
+    <p class="shayari">
+      "Where every sunrise brings a new journey,
+      and every destination creates a beautiful memory."
+    </p>
+    <a href="#explore" class="main-btn">Explore Maharashtra</a>
   </div>
 </section>
 
-<main>
-<section id="plan" class="section">
-  <h2 class="section-title">🌈 Plan Your Dream Trip</h2>
-  <p class="subtitle">Tell us your travel details and get a suggested trip plan.</p>
-  <div class="panel">
-    <div class="form-grid">
-      <label>Destination
-        <select id="destination">
-          <option value="Goa">Goa</option><option>Mahabaleshwar</option>
-          <option>Lonavala</option><option>Jaipur</option><option>Manali</option>
-          <option>Mumbai</option><option>Pune</option><option>Delhi</option>
-          <option>Agra</option><option>Kerala</option><option>Udaipur</option>
-          <option>Varanasi</option><option>Darjeeling</option><option>Ooty</option>
-          <option>Hyderabad</option><option>Kolkata</option><option>Amritsar</option>
-          <option>Rishikesh</option><option>Andaman</option><option>Coorg</option>
-          <option>Shimla</option><option>Jaisalmer</option>
-        </select>
-      </label>
-      <label>Number of days<input id="days" type="number" min="1" max="30" value="3"></label>
-      <label>Travellers<input id="travellers" type="number" min="1" value="2"></label>
-      <label>Budget (₹)<input id="tripBudget" type="number" min="0" value="10000"></label>
-      <label>Travel style
-        <select id="style"><option>Adventure</option><option>Nature</option><option>Family</option><option>Relaxation</option><option>Culture</option></select>
-      </label>
-      <label>Start date<input id="startDate" type="date"></label>
-    </div>
-    <button class="btn" onclick="makeTrip()">Create My Itinerary ✨</button>
-    <div id="tripMessage" class="result"></div>
-  </div>
-</section>
-
-<section id="picks" class="section tinted">
-  <h2 class="section-title">🤖 AI Travel Picks</h2>
-  <p class="subtitle">Discover destinations selected from our travel collection.</p>
-  <div id="picksGrid" class="cards"></div>
-  <button class="btn center-btn" onclick="showMore()">Show More Destinations ↓</button>
+<section class="intro">
+  <h2>Discover the Beauty of Maharashtra</h2>
+  <p>
+    Explore beautiful beaches, peaceful hill stations,
+    historical forts, ancient caves, temples and waterfalls
+    across Maharashtra.
+  </p>
 </section>
 
 <section id="explore" class="section">
-  <h2 class="section-title">🇮🇳 Explore Incredible India</h2>
-  <p class="subtitle">Find your next favourite destination.</p>
-  <input class="search" id="placeSearch" placeholder="🔎 Search city or destination..." oninput="searchPlaces()">
-  <div id="placesGrid" class="cards"></div>
+  <h2>Explore Maharashtra Places</h2>
+  <p class="subtitle">Choose your favourite travel destination.</p>
+
+  <div class="category-buttons" id="categories"></div>
+
+  <div class="places-grid" id="placesGrid"></div>
 </section>
 
-<section id="itinerary" class="section tinted">
-  <h2 class="section-title">🗓️ Day-wise Itinerary</h2>
-  <p class="subtitle">Your trip, organised day by day.</p>
-  <div class="panel">
-    <label>Select destination
-      <select id="itineraryPlace" onchange="displayItinerary()">
-        <option>Goa</option><option>Mahabaleshwar</option><option>Lonavala</option>
-        <option>Jaipur</option><option>Manali</option><option>Mumbai</option>
-        <option>Kerala</option><option>Delhi</option><option>Agra</option>
-        <option>Udaipur</option><option>Ooty</option><option>Shimla</option>
-      </select>
-    </label>
-    <div id="itineraryOutput" class="itinerary-list"></div>
+<section id="planner" class="section planner">
+  <h2>Plan Your Maharashtra Trip</h2>
+  <p class="subtitle">Create a trip for as many days as you want!</p>
+
+  <div class="planner-box">
+    <label>Your Trip Start Date</label>
+    <input type="date" id="startDate">
+
+    <label>Number of Trip Days</label>
+    <input type="number" id="days" min="1" value="3">
+
+    <label>Select Your Destinations</label>
+    <div id="destinationOptions" class="destination-options"></div>
+
+    <button class="main-btn" onclick="generatePlan()">
+      Generate My Day-wise Plan
+    </button>
   </div>
+
+  <div id="itinerary" class="itinerary"></div>
 </section>
 
-<section id="weather" class="section">
-  <h2 class="section-title">🌤️ Live Weather</h2>
-  <p class="subtitle">Check the latest available weather forecast for your destination.</p>
-  <div class="panel weather-panel">
-    <input id="weatherCity" placeholder="Enter city, e.g. Pune">
-    <button class="btn" onclick="getWeather()">Check Weather</button>
-    <div id="weatherResult" class="result">Weather information will appear here.</div>
-  </div>
+<section id="passenger" class="section passenger-section">
+
+  <h2>Passenger Details</h2>
+  <p class="subtitle">Enter your travel information</p>
+
+  <form id="passengerForm" class="passenger-form">
+
+    <label>Passenger Name</label>
+    <input
+      type="text"
+      id="passengerName"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label>Contact Number</label>
+    <input
+      type="tel"
+      id="passengerPhone"
+      placeholder="Enter 10 digit mobile number"
+      pattern="[0-9]{10}"
+      maxlength="10"
+      required
+    >
+
+    <label>Email Address</label>
+    <input
+      type="email"
+      id="passengerEmail"
+      placeholder="Enter your email address"
+      required
+    >
+
+    <button type="submit" class="main-btn">
+      Submit Passenger Details
+    </button>
+
+  </form>
+
+  <div id="passengerResult"></div>
+
 </section>
 
-<section id="map" class="section tinted">
-  <h2 class="section-title">📍 Explore on Map</h2>
-  <p class="subtitle">Find your destination on the map.</p>
-  <div class="panel">
-    <input id="mapPlace" placeholder="Enter a place, e.g. Gateway of India, Mumbai">
-    <button class="btn" onclick="showMap()">Show on Map</button>
-    <iframe id="mapFrame" title="Travel map" src="https://www.openstreetmap.org/export/embed.html?bbox=72.7%2C18.8%2C73.1%2C19.3&layer=mapnik"></iframe>
-    <a id="mapLink" target="_blank" rel="noopener">Open directions in Google Maps ↗</a>
-  </div>
+<section class="payment-section">
+  <h2>Payment Option</h2>
+  <p>For trip booking and payment assistance, contact us.</p>
+  <button class="main-btn" onclick="paymentInfo()">
+    💳 Payment Option
+  </button>
+  <p class="small-note">
+    Online payment gateway can be activated after adding
+    verified merchant payment details.
+  </p>
 </section>
 
-<section id="budget" class="section">
-  <h2 class="section-title">💰 Smart Budget Planner</h2>
-  <p class="subtitle">Estimate your trip expenses.</p>
-  <div class="panel">
-    <div class="form-grid">
-      <label>Travel cost ₹<input type="number" id="travelCost" value="2000"></label>
-      <label>Hotel cost per night ₹<input type="number" id="hotelCost" value="1500"></label>
-      <label>Number of nights<input type="number" id="nights" value="2"></label>
-      <label>Food cost per day ₹<input type="number" id="foodCost" value="700"></label>
-      <label>Other expenses ₹<input type="number" id="otherCost" value="1000"></label>
-    </div>
-    <button class="btn" onclick="calculateBudget()">Calculate Budget</button>
-    <div id="budgetResult" class="result"></div>
-  </div>
-</section>
+<section class="chat-section">
+  <h2>🤖 Maharashtra Tourism Assistant</h2>
+  <p>Ask anything about Maharashtra travel destinations!</p>
 
-<section id="hotels" class="section tinted">
-  <h2 class="section-title">🏨 Hotels & Stays</h2>
-  <p class="subtitle">Find accommodation options for your destination.</p>
-  <div class="panel">
-    <input id="hotelCity" placeholder="Enter destination">
-    <button class="btn" onclick="findHotels()">Find Hotels</button>
-    <div id="hotelResult" class="result"></div>
-  </div>
-  <p class="small-note">Hotel links open external search pages. Check prices, reviews and details before booking.</p>
-</section>
-
-<section id="food" class="section">
-  <h2 class="section-title">🍜 Food & Local Flavours</h2>
-  <p class="subtitle">Discover popular dishes from different parts of India.</p>
-  <div class="cards">
-    <article class="food-card"><div class="food-emoji">🥘</div><h3>Maharashtra</h3><p>Misal Pav, Vada Pav, Puran Poli</p></article>
-    <article class="food-card"><div class="food-emoji">🍛</div><h3>Punjab</h3><p>Chole Bhature, Amritsari Kulcha</p></article>
-    <article class="food-card"><div class="food-emoji">🥞</div><h3>South India</h3><p>Dosa, Idli, Appam, Sambar</p></article>
-    <article class="food-card"><div class="food-emoji">🍲</div><h3>Rajasthan</h3><p>Dal Baati Churma, Gatte ki Sabzi</p></article>
-    <article class="food-card"><div class="food-emoji">🍮</div><h3>West Bengal</h3><p>Rasgulla, Mishti Doi, Kathi Roll</p></article>
-    <article class="food-card"><div class="food-emoji">🥥</div><h3>Goa</h3><p>Goan fish curry, Bebinca, local vegetarian dishes</p></article>
-  </div>
-</section>
-
-<section id="chatbot" class="section tinted">
-  <h2 class="section-title">💬 Krachi Travel Assistant</h2>
-  <p class="subtitle">Ask travel-related questions in English or simple Marathi.</p>
   <div class="chatbox">
     <div id="chatMessages" class="chat-messages">
-      <div class="bot-msg">Hi! Welcome to Krachi World! ✈️<br>Ask me about destinations, weather, budget, food or travel tips.</div>
+      <div class="bot-message">
+        Namaste! Welcome to Maharashtra Tourism.
+        Ask me about beaches, forts, hill stations and trip plans.
+      </div>
     </div>
-    <div class="chat-controls">
-      <input id="chatInput" placeholder="Ask a travel question..." onkeydown="if(event.key==='Enter') sendMessage()">
-      <button class="btn" onclick="sendMessage()">Send ➤</button>
+
+    <div class="chat-input">
+      <input id="chatInput" type="text"
+        placeholder="Ask about Maharashtra...">
+      <button onclick="sendMessage()">Send</button>
     </div>
   </div>
-  <p class="small-note">This is a travel-focused demo assistant using built-in replies, not a live generative AI service.</p>
 </section>
 
-<section id="trips" class="section">
-  <h2 class="section-title">⭐ My Trips & Travel Tips</h2>
-  <p class="subtitle">Your saved trip plans will appear here.</p>
-  <div id="savedTrips" class="cards"></div>
-  <div class="tips">
-    <h3>✦ Smart Travel Tips</h3>
-    <p>✓ Keep your ID and important documents safe.</p>
-    <p>✓ Check weather and local travel updates before leaving.</p>
-    <p>✓ Respect local culture and keep tourist places clean.</p>
-    <p>✓ Share your travel plan with your family.</p>
-    <p>✓ Keep emergency contacts handy.</p>
-  </div>
+<section id="contact" class="contact-section">
+  <h2>Contact Me</h2>
+  <p>Have a beautiful journey with Maharashtra Tourism!</p>
+  <button class="main-btn" onclick="openContact()">
+    Contact Me
+  </button>
 </section>
-</main>
+
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeContact()">×</button>
+    <h2>Contact Maharashtra Tourism</h2>
+    <p>📞 Mobile Number</p>
+    <a href="tel:7030531761">7030531761</a>
+    <p>📧 Email Address</p>
+    <a href="mailto:maharashtra@gmail.com">
+      maharashtra@gmail.com
+    </a>
+  </div>
+</div>
 
 <footer>
-  <h2>✈ KRACHI WORLD</h2>
-  <p>Explore More. Travel Better. Make Memories.</p>
-  <p>Made with 💜 for travel lovers</p>
-  <button class="theme-btn" onclick="toggleTheme()">🌙 Change Theme</button>
-  <p>© 2026 Krachi World</p>
+  <h3>🌅 MAHARASHTRA TOURISM</h3>
+  <p>One State, Thousands of Stories</p>
+  <p>Explore Maharashtra | Travel | Discover | Enjoy</p>
+  <p>© 2026 Maharashtra Tourism. All Rights Reserved.</p>
 </footer>
+
+<button class="chat-float" onclick="scrollToChat()">💬</button>
+
 <script src="script.js"></script>
 </body>
 </html>
