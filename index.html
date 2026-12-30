@@ -2,193 +2,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maharashtra Tourism | Maharashtra Darshan</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maharashtra Darshan</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
-  <h2>🌅 Maharashtra Tourism</h2>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#explore">Explore Places</a>
-    <a href="#planner">Trip Planner</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<h2>🌅 Maharashtra Tourism</h2>
+<button id="menuBtn">☰</button>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#explore">Explore Places</a>
+<a href="#planner">Smart Trip Planner</a>
+<a href="#passenger">Passenger Details</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
 <section id="home" class="hero">
-  <div class="hero-content">
-    <p class="welcome">WELCOME TO</p>
-    <h1>MAHARASHTRA DARSHAN</h1>
-    <h3>One State, Thousands of Stories</h3>
-    <p class="shayari">
-      "Where every sunrise brings a new journey,
-      and every destination creates a beautiful memory."
-    </p>
-    <a href="#explore" class="main-btn">Explore Maharashtra</a>
-  </div>
+<div>
+<p>WELCOME TO</p>
+<h1>MAHARASHTRA DARSHAN</h1>
+<h2>One State, Thousands of Stories</h2>
+<p>Every journey creates a memory and every destination tells a beautiful story.</p>
+<a href="#explore" class="btn">Explore Maharashtra</a>
+</div>
 </section>
 
-<section class="intro">
-  <h2>Discover the Beauty of Maharashtra</h2>
-  <p>
-    Explore beautiful beaches, peaceful hill stations,
-    historical forts, ancient caves, temples and waterfalls
-    across Maharashtra.
-  </p>
+<section class="section intro">
+<h2>Discover the Beauty of Maharashtra</h2>
+<p>Explore beaches, hill stations, forts, caves, temples, waterfalls and beautiful cities.</p>
 </section>
 
 <section id="explore" class="section">
-  <h2>Explore Maharashtra Places</h2>
-  <p class="subtitle">Choose your favourite travel destination.</p>
-
-  <div class="category-buttons" id="categories"></div>
-
-  <div class="places-grid" id="placesGrid"></div>
+<h2>Explore Maharashtra Places</h2>
+<p class="subtitle">Choose your favourite destination.</p>
+<div id="categories" class="categories"></div>
+<div id="placesGrid" class="places-grid"></div>
 </section>
 
 <section id="planner" class="section planner">
-  <h2>Plan Your Maharashtra Trip</h2>
-  <p class="subtitle">Create a trip for as many days as you want!</p>
+<h2>Smart Day-wise Trip Planner</h2>
+<div class="form-box">
+<label>Trip Start Date</label>
+<input type="date" id="startDate">
 
-  <div class="planner-box">
-    <label>Your Trip Start Date</label>
-    <input type="date" id="startDate">
+<label>Number of Days</label>
+<input type="number" id="days" min="1" max="30" value="3">
 
-    <label>Number of Trip Days</label>
-    <input type="number" id="days" min="1" value="3">
+<label>Select Destinations</label>
+<div id="destinationOptions" class="destination-options"></div>
 
-    <label>Select Your Destinations</label>
-    <div id="destinationOptions" class="destination-options"></div>
-
-    <button class="main-btn" onclick="generatePlan()">
-      Generate My Day-wise Plan
-    </button>
-  </div>
-
-  <div id="itinerary" class="itinerary"></div>
+<button class="btn" id="generatePlan">Generate My Trip Plan</button>
+</div>
+<div id="itinerary"></div>
 </section>
 
-<section id="passenger" class="section passenger-section">
+<section id="passenger" class="section">
+<h2>Passenger Details</h2>
+<p class="subtitle">Your information will be saved in this browser.</p>
 
-  <h2>Passenger Details</h2>
-  <p class="subtitle">Enter your travel information</p>
+<form id="passengerForm" class="form-box">
+<label>Passenger Name</label>
+<input id="pName" type="text" required>
 
-  <form id="passengerForm" class="passenger-form">
+<label>Contact Number</label>
+<input id="pPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
 
-    <label>Passenger Name</label>
-    <input
-      type="text"
-      id="passengerName"
-      placeholder="Enter your full name"
-      required
-    >
+<label>Email Address</label>
+<input id="pEmail" type="email" required>
 
-    <label>Contact Number</label>
-    <input
-      type="tel"
-      id="passengerPhone"
-      placeholder="Enter 10 digit mobile number"
-      pattern="[0-9]{10}"
-      maxlength="10"
-      required
-    >
+<label>Destination</label>
+<input id="pDestination" type="text">
 
-    <label>Email Address</label>
-    <input
-      type="email"
-      id="passengerEmail"
-      placeholder="Enter your email address"
-      required
-    >
-
-    <button type="submit" class="main-btn">
-      Submit Passenger Details
-    </button>
-
-  </form>
-
-  <div id="passengerResult"></div>
-
+<button class="btn" type="submit">Save Passenger Details</button>
+<p id="saveMessage"></p>
+</form>
 </section>
 
-<section class="payment-section">
-  <h2>Payment Option</h2>
-  <p>For trip booking and payment assistance, contact us.</p>
-  <button class="main-btn" onclick="paymentInfo()">
-    💳 Payment Option
-  </button>
-  <p class="small-note">
-    Online payment gateway can be activated after adding
-    verified merchant payment details.
-  </p>
+<section class="section payment">
+<h2>Payment Option</h2>
+<p>For payment and booking assistance, contact us.</p>
+<button class="btn" id="paymentBtn">💳 Payment Details</button>
+<div id="paymentDetails" class="hidden">
+<p>Mobile: <a href="tel:7030531761">7030531761</a></p>
+<p>Email: <a href="mailto:maharashtradarshan3@gmail.com">maharashtradarshan3@gmail.com</a></p>
+<p>Online payment is not enabled on this demo website.</p>
+</div>
 </section>
 
-<section class="chat-section">
-  <h2>🤖 Maharashtra Tourism Assistant</h2>
-  <p>Ask anything about Maharashtra travel destinations!</p>
-
-  <div class="chatbox">
-    <div id="chatMessages" class="chat-messages">
-      <div class="bot-message">
-        Namaste! Welcome to Maharashtra Tourism.
-        Ask me about beaches, forts, hill stations and trip plans.
-      </div>
-    </div>
-
-    <div class="chat-input">
-      <input id="chatInput" type="text"
-        placeholder="Ask about Maharashtra...">
-      <button onclick="sendMessage()">Send</button>
-    </div>
-  </div>
+<section class="section chatbot" id="chatbot">
+<h2>🤖 Maharashtra Tourism Assistant</h2>
+<div id="chatMessages" class="chat-messages">
+<div class="bot">Namaste! Welcome to Maharashtra Darshan. Ask me about Maharashtra tourism.</div>
+</div>
+<form id="chatForm" class="chat-input">
+<input id="chatInput" placeholder="Ask your question..." required>
+<button class="btn">Send</button>
+</form>
 </section>
+
 
 <section id="contact" class="contact-section">
   <h2>Contact Me</h2>
-  <p>Have a beautiful journey with Maharashtra Tourism!</p>
-  <button class="main-btn" onclick="openContact()">
+
+  <button id="contactToggle" class="contact-btn" type="button">
     Contact Me
   </button>
+
+  <div id="contactDetails" class="contact-details hidden">
+    <h3>🌅 Maharashtra Darshan</h3>
+    <p>📞 Phone: 7030531761</p>
+    <p>📧 Email: maharashtradarshan3@gmail.com</p>
+    <p>📍 Maharashtra, India</p>
+  </div>
 </section>
 
-<div id="contactModal" class="modal">
-  <div class="modal-content">
-    <button class="close-btn" onclick="closeContact()">×</button>
-    <h2>Contact Maharashtra Tourism</h2>
-    <p>📞 Mobile Number</p>
-    <a href="tel:7030531761">7030531761</a>
-    <p>📧 Email Address</p>
-    <a href="mailto:maharashtra@gmail.com">
-      maharashtra@gmail.com
-    </a>
-  </div>
-</div>
-
 <footer>
-  <h3>🌅 MAHARASHTRA TOURISM</h3>
-  <p>One State, Thousands of Stories</p>
-  <p>Explore Maharashtra | Travel | Discover | Enjoy</p>
-  <p>© 2026 Maharashtra Tourism. All Rights Reserved.</p>
+<h3>🌅 MAHARASHTRA DARSHAN</h3>
+<p>One State, Thousands of Stories</p>
+<p>© 2026 Maharashtra Tourism</p>
+<p class="admin-hint">Admin access: Ctrl + Shift + A</p>
 </footer>
 
-<button class="chat-float" onclick="scrollToChat()">💬</button>
+<div id="adminModal" class="modal hidden">
+<div class="admin-box">
+<button id="closeAdmin" class="close">×</button>
+
+<div id="adminLogin">
+<h2>Admin Login</h2>
+<p>Admin Email</p>
+<input id="adminEmail" type="email" value="maharashtradarshan3@gmail.com">
+<p>Password</p>
+<input id="adminPassword" type="password" placeholder="Enter password">
+<button class="btn" id="loginBtn">Login</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="adminPanel" class="hidden">
+<h2>Admin Dashboard</h2>
+<button class="btn" id="logoutBtn">Logout</button>
+<p id="adminCount"></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Name</th><th>Phone</th><th>Email</th><th>Destination</th></tr>
+</thead>
+<tbody id="passengerTable"></tbody>
+</table>
+</div>
+<button class="delete-btn" id="deleteAll">Delete All Details</button>
+</div>
+</div>
+</div>
+
+<button id="chatFloat" class="chat-float">💬</button>
 
 <script src="script.js"></script>
-<div id="contactModal" class="contact-modal">
-  <div class="contact-box">
-    <button class="close-contact" onclick="closeContact()">×</button>
-
-    <h2>📞 Contact Maharashtra Tourism</h2>
-
-    <p>Mobile: 7030531761</p>
-    <p>Email: maharashtra@gmail.com</p>
-
-    <button onclick="closeContact()">Close</button>
-  </div>
-</div>
 </body>
 </html>
