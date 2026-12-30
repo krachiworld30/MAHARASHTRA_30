@@ -1,15 +1,19 @@
 
 // =================================
 // MAHARASHTRA DARSHAN
+// COMPLETE JAVASCRIPT
 // =================================
 
+// ADMIN LOGIN
 const ADMIN_EMAIL = "maharashtradarshan3@gmail.com";
-
-// Demo password. Change this before publishing.
-// Client-side password is NOT secure against someone inspecting the code.
 const ADMIN_PASSWORD = "MahaAdmin@123";
 
+// IMPORTANT: Keep the same key to preserve old saved records
 const STORAGE_KEY = "maharashtra_passenger_details_v1";
+
+// =================================
+// MAHARASHTRA TOURIST PLACES
+// =================================
 
 const places = [
 ["Alibaug","Beaches","A coastal town known for beaches.","Alibag"],
@@ -48,133 +52,153 @@ const places = [
 ];
 
 const categories = [
-"All Places","Beaches","Hill Stations","Forts",
-"Caves","Temples","Waterfalls","Cities","Hotels"
+"All Places",
+"Beaches",
+"Hill Stations",
+"Forts",
+"Caves",
+"Temples",
+"Waterfalls",
+"Cities",
+"Hotels"
 ];
+
+// =================================
+// GOOGLE MAPS
+// =================================
+
+function mapLink(query) {
+  return "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(query + ", Maharashtra, India");
+}
+
+// =================================
+// EXPLORE PLACES
+// =================================
 
 const categoriesBox = document.getElementById("categories");
 const placesGrid = document.getElementById("placesGrid");
 
-function mapLink(query) {
-return "https://www.google.com/maps/search/?api=1&query=" +
-encodeURIComponent(query + ", Maharashtra, India");
-}
-
 function showCategories(active) {
-categoriesBox.innerHTML = "";
+  categoriesBox.innerHTML = "";
 
-categories.forEach(category => {
-const button = document.createElement("button");
-button.className = "category-btn" +
-(category === active ? " active" : "");
-button.textContent = category;
+  categories.forEach(category => {
+    const button = document.createElement("button");
 
-button.onclick = () => showPlaces(category);
-categoriesBox.appendChild(button);
-});
+    button.className =
+      "category-btn" + (category === active ? " active" : "");
+
+    button.textContent = category;
+    button.onclick = () => showPlaces(category);
+
+    categoriesBox.appendChild(button);
+  });
 }
 
 function showPlaces(category = "All Places") {
-showCategories(category);
-placesGrid.innerHTML = "";
+  showCategories(category);
+  placesGrid.innerHTML = "";
 
-if (category === "Hotels") {
-places.forEach(place => {
-const card = document.createElement("div");
-card.className = "place-card";
+  if (category === "Hotels") {
+    places.forEach(place => {
+      const card = document.createElement("div");
+      card.className = "place-card";
 
-const info = document.createElement("div");
-info.className = "place-info";
+      const info = document.createElement("div");
+      info.className = "place-info";
 
-const heading = document.createElement("h3");
-heading.textContent = "Hotels in " + place[0];
+      const heading = document.createElement("h3");
+      heading.textContent = "Hotels in " + place[0];
 
-const description = document.createElement("p");
-description.textContent =
-"Find hotels and accommodation near " + place[0] + ".";
+      const description = document.createElement("p");
+      description.textContent =
+        "Find hotels and accommodation near " + place[0] + ".";
 
-const link = document.createElement("a");
-link.href = mapLink("hotels in " + place[0]);
-link.target = "_blank";
-link.rel = "noopener";
-link.textContent = "Find Hotels →";
+      const link = document.createElement("a");
+      link.href = mapLink("hotels in " + place[0]);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Find Hotels →";
 
-info.append(heading, description, link);
-card.appendChild(info);
-placesGrid.appendChild(card);
-});
-return;
-}
+      info.append(heading, description, link);
+      card.appendChild(info);
+      placesGrid.appendChild(card);
+    });
 
-const filtered = category === "All Places"
-? places
-: places.filter(place => place[1] === category);
+    return;
+  }
 
-filtered.forEach(place => {
-const card = document.createElement("div");
-card.className = "place-card";
+  const filtered = category === "All Places"
+    ? places
+    : places.filter(place => place[1] === category);
 
-const image = document.createElement("img");
-image.alt = place[0];
-image.loading = "lazy";
+  filtered.forEach(place => {
+    const card = document.createElement("div");
+    card.className = "place-card";
 
-const fallback =
-"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=75";
+    const image = document.createElement("img");
+    image.alt = place[0];
+    image.loading = "lazy";
 
-image.src = fallback;
+    const fallback =
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=75";
 
-const info = document.createElement("div");
-info.className = "place-info";
+    image.src = fallback;
 
-const heading = document.createElement("h3");
-heading.textContent = place[0];
+    const info = document.createElement("div");
+    info.className = "place-info";
 
-const description = document.createElement("p");
-description.textContent = place[2];
+    const heading = document.createElement("h3");
+    heading.textContent = place[0];
 
-const map = document.createElement("a");
-map.href = mapLink(place[0]);
-map.target = "_blank";
-map.rel = "noopener";
-map.textContent = "View Map →";
+    const description = document.createElement("p");
+    description.textContent = place[2];
 
-const hotel = document.createElement("a");
-hotel.href = mapLink("hotels in " + place[0]);
-hotel.target = "_blank";
-hotel.rel = "noopener";
-hotel.textContent = "Nearby Hotels →";
+    const map = document.createElement("a");
+    map.href = mapLink(place[0]);
+    map.target = "_blank";
+    map.rel = "noopener";
+    map.textContent = "View Map →";
 
-info.append(heading, description, map, hotel);
-card.append(image, info);
-placesGrid.appendChild(card);
+    const hotel = document.createElement("a");
+    hotel.href = mapLink("hotels in " + place[0]);
+    hotel.target = "_blank";
+    hotel.rel = "noopener";
+    hotel.textContent = "Nearby Hotels →";
 
-// Load a place-specific photo from Wikipedia's public API.
-fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" +
-encodeURIComponent(place[3]))
-.then(response => {
-if (!response.ok) throw new Error("Image unavailable");
-return response.json();
-})
-.then(data => {
-const photo = data.originalimage?.source ||
-data.thumbnail?.source;
-if (photo) image.src = photo;
-})
-.catch(() => {
-image.src = fallback;
-});
-});
+    info.append(heading, description, map, hotel);
+    card.append(image, info);
+    placesGrid.appendChild(card);
+
+    fetch(
+      "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+      encodeURIComponent(place[3])
+    )
+      .then(response => {
+        if (!response.ok) throw new Error("Image unavailable");
+        return response.json();
+      })
+      .then(data => {
+        const photo =
+          data.originalimage?.source ||
+          data.thumbnail?.source;
+
+        if (photo) image.src = photo;
+      })
+      .catch(() => {
+        image.src = fallback;
+      });
+  });
 }
 
 showPlaces();
 
 // =================================
-
-// =================================
-// SMART TRIP PLANNER - UPDATED
+// SMART TRIP PLANNER
 // =================================
 
-const destinationOptions = document.getElementById("destinationOptions");
+const destinationOptions =
+  document.getElementById("destinationOptions");
 
 destinationOptions.innerHTML = "";
 
@@ -190,7 +214,10 @@ places.forEach(place => {
   destinationOptions.appendChild(label);
 });
 
-// प्रत्येक दिवसासाठी स्वतंत्र कार्यक्रम
+// =================================
+// DAY-WISE TRIP PLANS
+// =================================
+
 const planDetails = {
   "Mahabaleshwar": [
     ["Visit Venna Lake.", "Explore Mapro Garden.", "Enjoy Wilson Point."],
@@ -207,25 +234,25 @@ const planDetails = {
   "Lonavala": [
     ["Visit Karla Caves.", "Explore Lonavala Lake area.", "Visit local chikki shops."],
     ["Visit Lohagad Fort.", "Explore Bhushi Dam area.", "Enjoy the local market."],
-    ["Visit Tiger Point.", "Explore Bhaja Caves.", "Enjoy sunset views from a safe viewpoint."]
+    ["Visit Tiger Point.", "Explore Bhaja Caves.", "Enjoy sunset views."]
   ],
 
   "Mumbai": [
     ["Visit Gateway of India.", "Explore the museum area.", "Visit Marine Drive."],
     ["Visit Elephanta Caves.", "Explore Fort heritage district.", "Visit Juhu Beach."],
-    ["Explore Siddhivinayak Temple.", "Visit Bandra Fort.", "Enjoy the evening at Bandstand."]
+    ["Explore Siddhivinayak Temple.", "Visit Bandra Fort.", "Enjoy Bandstand."]
   ],
 
   "Pune": [
     ["Visit Shaniwar Wada.", "Explore Kelkar Museum.", "Visit local markets."],
     ["Visit Sinhagad Fort.", "Explore Khadakwasla area.", "Enjoy Pune food."],
-    ["Visit Aga Khan Palace.", "Explore Saras Baug.", "Enjoy the evening at FC Road."]
+    ["Visit Aga Khan Palace.", "Explore Saras Baug.", "Enjoy FC Road."]
   ],
 
   "Nashik": [
     ["Visit Trimbakeshwar Temple.", "Explore local heritage sites.", "Visit local market."],
     ["Explore Pandav Leni Caves.", "Visit Ramkund.", "Enjoy a relaxed evening."],
-    ["Visit Sula surroundings.", "Explore Gangapur Dam area.", "Enjoy a peaceful evening."]
+    ["Explore Gangapur Dam area.", "Visit local attractions.", "Enjoy a peaceful evening."]
   ],
 
   "Kolhapur": [
@@ -235,19 +262,19 @@ const planDetails = {
   ],
 
   "Ganpatipule": [
-    ["Visit Ganpatipule Beach.", "Visit Ganpatipule Temple.", "Enjoy the sunset from a safe area."],
-    ["Explore Prachin Konkan Museum.", "Visit nearby coastal attractions.", "Enjoy local Konkani food."],
-    ["Explore Aare-Ware coastal road viewpoints.", "Visit a nearby beach.", "Enjoy a peaceful evening."]
+    ["Visit Ganpatipule Beach.", "Visit Ganpatipule Temple.", "Enjoy the sunset."],
+    ["Explore Prachin Konkan Museum.", "Visit coastal attractions.", "Enjoy local Konkani food."],
+    ["Explore Aare-Ware viewpoints.", "Visit a nearby beach.", "Enjoy a peaceful evening."]
   ],
 
   "Alibaug": [
-    ["Visit Alibaug Beach.", "Explore Kolaba Fort subject to tide and access.", "Visit the local market."],
+    ["Visit Alibaug Beach.", "Explore Kolaba Fort subject to tide and access.", "Visit local market."],
     ["Visit Kihim Beach.", "Explore Kanakeshwar Temple area.", "Enjoy local food."],
     ["Visit Nagaon Beach.", "Explore local attractions.", "Enjoy the sunset."]
   ],
 
   "Ajanta Caves": [
-    ["Explore Ajanta Caves.", "Visit the interpretation area.", "Enjoy local food."],
+    ["Explore Ajanta Caves.", "Visit interpretation area.", "Enjoy local food."],
     ["Explore nearby heritage attractions.", "Learn about ancient paintings.", "Enjoy a relaxed evening."]
   ],
 
@@ -257,23 +284,22 @@ const planDetails = {
   ],
 
   "Shirdi": [
-    ["Visit Sai Baba Temple.", "Explore Dwarkamai.", "Visit the local market."],
+    ["Visit Sai Baba Temple.", "Explore Dwarkamai.", "Visit local market."],
     ["Visit Chavadi.", "Explore Khandoba Temple.", "Enjoy a peaceful evening."]
   ],
 
   "Pandharpur": [
-    ["Visit Vitthal-Rukmini Temple.", "Explore the riverfront where accessible.", "Visit the local market."],
-    ["Explore Pundalik Temple area.", "Visit nearby spiritual attractions.", "Enjoy local Maharashtrian food."],
-    ["Explore local heritage places.", "Visit local shopping streets.", "Enjoy a peaceful evening."]
+    ["Visit Vitthal-Rukmini Temple.", "Explore riverfront where accessible.", "Visit local market."],
+    ["Explore Pundalik Temple area.", "Visit nearby attractions.", "Enjoy Maharashtrian food."],
+    ["Explore local heritage places.", "Visit shopping streets.", "Enjoy a peaceful evening."]
   ],
 
   "Raigad Fort": [
     ["Explore Raigad Fort.", "Visit historic fort attractions.", "Return before late evening."],
-    ["Explore the fort museum area.", "Learn about Chhatrapati Shivaji Maharaj's history.", "Enjoy the surrounding views."]
+    ["Explore fort museum area.", "Learn about Chhatrapati Shivaji Maharaj's history.", "Enjoy surrounding views."]
   ]
 };
 
-// इतर ठिकाणांसाठी स्वतंत्र पर्यायी कार्यक्रम
 const extraPlans = [
   ["Explore the main sightseeing attraction.", "Visit a nearby historical place.", "Enjoy the local market."],
   ["Visit a famous temple or heritage site.", "Explore nearby nature attractions.", "Enjoy local Maharashtrian food."],
@@ -330,21 +356,16 @@ document.getElementById("generatePlan").onclick = () => {
     return;
   }
 
-  // पुराना प्लॅन काढणे
   const itinerary = document.getElementById("itinerary");
   itinerary.innerHTML = "";
 
   const start = new Date(dateValue + "T12:00:00");
 
-  // निवडलेल्या ठिकाणांचा क्रम वापरून दिवसांचे नियोजन
   for (let i = 0; i < days; i++) {
-
     const placeIndex = i % selected.length;
     const place = selected[placeIndex];
 
-    // त्या ठिकाणासाठी आधीचा कितवा दिवस आहे
     const visitNumber = Math.floor(i / selected.length);
-
     const plan = getPlan(place, visitNumber);
 
     const date = new Date(start);
@@ -391,121 +412,199 @@ document.getElementById("generatePlan").onclick = () => {
 
 // =================================
 // PASSENGER DETAILS
-// Same browser local storage
+// MULTIPLE PASSENGER SAVE SYSTEM
 // =================================
 
 function getPassengers() {
-try {
-return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-} catch {
-return [];
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const data = JSON.parse(saved || "[]");
+
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Storage reading error:", error);
+    return [];
+  }
 }
-}
 
-document.getElementById("passengerForm").onsubmit = event => {
-event.preventDefault();
+const passengerForm = document.getElementById("passengerForm");
 
-const passenger = {
-name: document.getElementById("pName").value.trim(),
-phone: document.getElementById("pPhone").value.trim(),
-email: document.getElementById("pEmail").value.trim(),
-destination: document.getElementById("pDestination").value.trim(),
-date: new Date().toLocaleString()
-};
+passengerForm.onsubmit = function(event) {
+  event.preventDefault();
 
-const all = getPassengers();
-all.push(passenger);
+  const passenger = {
+    id: Date.now() + "-" + Math.random().toString(36).slice(2),
+    name: document.getElementById("pName").value.trim(),
+    phone: document.getElementById("pPhone").value.trim(),
+    email: document.getElementById("pEmail").value.trim(),
+    destination: document.getElementById("pDestination").value.trim(),
+    date: new Date().toLocaleString()
+  };
 
-try {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-document.getElementById("saveMessage").textContent =
-"Passenger details saved successfully in this browser!";
-event.target.reset();
-} catch {
-document.getElementById("saveMessage").textContent =
-"Unable to save. Browser storage may be unavailable.";
-}
+  if (
+    !passenger.name ||
+    !passenger.phone ||
+    !passenger.email ||
+    !passenger.destination
+  ) {
+    alert("Please fill all passenger details.");
+    return;
+  }
+
+  try {
+    const allPassengers = getPassengers();
+
+    // ADD new record; never replace existing records
+    allPassengers.push(passenger);
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(allPassengers)
+    );
+
+    // Verify saved records
+    const verify = getPassengers();
+
+    if (verify.length !== allPassengers.length) {
+      throw new Error("Save verification failed.");
+    }
+
+    document.getElementById("saveMessage").textContent =
+      "Passenger details saved successfully! Total saved: " +
+      verify.length;
+
+    passengerForm.reset();
+
+    // Update Admin table immediately
+    const adminPanel = document.getElementById("adminPanel");
+
+    if (adminPanel && !adminPanel.classList.contains("hidden")) {
+      showAdminDetails();
+    }
+
+  } catch (error) {
+    console.error("Passenger save error:", error);
+
+    document.getElementById("saveMessage").textContent =
+      "Unable to save details. Please try again.";
+  }
 };
 
 // =================================
-// HIDDEN ADMIN PANEL
-// Ctrl + Shift + A
+// ADMIN PANEL
+// OPEN USING CTRL + SHIFT + A
 // =================================
 
 const modal = document.getElementById("adminModal");
 
 document.addEventListener("keydown", event => {
-if (event.ctrlKey && event.shiftKey &&
-event.key.toLowerCase() === "a") {
-modal.classList.remove("hidden");
-}
+  if (
+    event.ctrlKey &&
+    event.shiftKey &&
+    event.key.toLowerCase() === "a"
+  ) {
+    modal.classList.remove("hidden");
+  }
 });
 
 document.getElementById("closeAdmin").onclick = () => {
-modal.classList.add("hidden");
+  modal.classList.add("hidden");
 };
 
 document.getElementById("loginBtn").onclick = () => {
-const email = document.getElementById("adminEmail").value.trim();
-const password = document.getElementById("adminPassword").value;
+  const email =
+    document.getElementById("adminEmail").value.trim();
 
-if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-document.getElementById("adminLogin").classList.add("hidden");
-document.getElementById("adminPanel").classList.remove("hidden");
-showAdminDetails();
-} else {
-document.getElementById("loginMessage").textContent =
-"Incorrect Email or Password!";
-}
+  const password =
+    document.getElementById("adminPassword").value;
+
+  if (
+    email === ADMIN_EMAIL &&
+    password === ADMIN_PASSWORD
+  ) {
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("adminPanel").classList.remove("hidden");
+
+    showAdminDetails();
+
+  } else {
+    document.getElementById("loginMessage").textContent =
+      "Incorrect Email or Password!";
+  }
 };
+
+// =================================
+// SHOW ALL PASSENGER DETAILS
+// =================================
 
 function showAdminDetails() {
-const all = getPassengers();
-const table = document.getElementById("passengerTable");
+  const all = getPassengers();
 
-table.innerHTML = "";
-document.getElementById("adminCount").textContent =
-"Total Passenger Details: " + all.length;
+  const table = document.getElementById("passengerTable");
 
-if (all.length === 0) {
-const row = document.createElement("tr");
-const cell = document.createElement("td");
-cell.colSpan = 4;
-cell.textContent = "No passenger details saved.";
-row.appendChild(cell);
-table.appendChild(row);
-return;
+  table.innerHTML = "";
+
+  document.getElementById("adminCount").textContent =
+    "Total Passenger Details: " + all.length;
+
+  if (all.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 4;
+    cell.textContent = "No passenger details saved.";
+
+    row.appendChild(cell);
+    table.appendChild(row);
+
+    return;
+  }
+
+  all.forEach(passenger => {
+    const row = document.createElement("tr");
+
+    const values = [
+      passenger.name,
+      passenger.phone,
+      passenger.email,
+      passenger.destination
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+
+      cell.textContent = value || "";
+
+      row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+  });
 }
 
-all.forEach(passenger => {
-const row = document.createElement("tr");
-
-[
-passenger.name,
-passenger.phone,
-passenger.email,
-passenger.destination
-].forEach(value => {
-const cell = document.createElement("td");
-cell.textContent = value || "";
-row.appendChild(cell);
-});
-
-table.appendChild(row);
-});
-}
+// =================================
+// ADMIN LOGOUT
+// =================================
 
 document.getElementById("logoutBtn").onclick = () => {
-document.getElementById("adminPanel").classList.add("hidden");
-document.getElementById("adminLogin").classList.remove("hidden");
-document.getElementById("adminPassword").value = "";
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  document.getElementById("adminLogin").classList.remove("hidden");
+
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminEmail").value = "";
+  document.getElementById("loginMessage").textContent = "";
 };
 
+// =================================
+// DELETE ALL PASSENGER DETAILS
+// =================================
+
 document.getElementById("deleteAll").onclick = () => {
-if (confirm("Delete all passenger details?")) {
-localStorage.removeItem(STORAGE_KEY);
-showAdminDetails();
-}
+  if (confirm("Delete all passenger details?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    showAdminDetails();
+  }
 };
 
 // =================================
@@ -513,109 +612,124 @@ showAdminDetails();
 // =================================
 
 document.getElementById("paymentBtn").onclick = () => {
-document.getElementById("paymentDetails").classList.toggle("hidden");
+  document.getElementById("paymentDetails")
+    .classList.toggle("hidden");
 };
 
 // =================================
 // CHATBOT
-// Different replies based on question
 // =================================
 
 function chatbotAnswer(question) {
-const q = question.toLowerCase();
+  const q = question.toLowerCase();
 
-if (/hello|hi|namaste|नमस्कार|हाय/.test(q)) {
-return "नमस्कार! महाराष्ट्र दर्शनमध्ये स्वागत आहे. तुम्हाला कोणत्या पर्यटनस्थळाबद्दल माहिती हवी आहे?";
+  if (/hello|hi|namaste|नमस्कार|हाय/.test(q)) {
+    return "नमस्कार! महाराष्ट्र दर्शनमध्ये स्वागत आहे. तुम्हाला कोणत्या पर्यटनस्थळाबद्दल माहिती हवी आहे?";
+  }
+
+  if (/beach|समुद्र|किनारा/.test(q)) {
+    return "महाराष्ट्रातील सुंदर समुद्रकिनारे: अलिबाग, गणपतीपुळे, तारकर्ली, दिवेआगर आणि हरिहरेश्वर.";
+  }
+
+  if (/hotel|stay|हॉटेल|राहण्य/.test(q)) {
+    return "Explore Places मध्ये Hotels बटन निवडा. तुमच्या आवडत्या शहरातील हॉटेल्स Google Maps वर पाहू शकता.";
+  }
+
+  if (/fort|किल्ला|किल्ले/.test(q)) {
+    return "प्रसिद्ध किल्ले: रायगड, सिंहगड, प्रतापगड, शिवनेरी, लोहगड आणि पन्हाळा.";
+  }
+
+  if (/hill|station|डोंगर/.test(q)) {
+    return "प्रसिद्ध हिल स्टेशन: महाबळेश्वर, पाचगणी, लोणावळा, माथेरान, भंडारदरा आणि आंबोली.";
+  }
+
+  if (/cave|लेणी|गुहा/.test(q)) {
+    return "अजिंठा, वेरूळ आणि एलिफंटा लेणी महाराष्ट्रातील प्रसिद्ध ऐतिहासिक स्थळे आहेत.";
+  }
+
+  if (/waterfall|धबधबा/.test(q)) {
+    return "ठोसेघर आणि वजराई हे महाराष्ट्रातील प्रसिद्ध धबधबे आहेत. सुरक्षित ठिकाणीच भेट द्या.";
+  }
+
+  if (/temple|मंदिर|दर्शन/.test(q)) {
+    return "पंढरपूर, शिर्डी, त्र्यंबकेश्वर, तुळजापूर आणि कोल्हापूर महालक्ष्मी मंदिर प्रसिद्ध आहेत.";
+  }
+
+  if (/trip|plan|प्रवास|ट्रिप/.test(q)) {
+    return "Smart Trip Planner मध्ये तारीख, दिवस आणि ठिकाणे निवडा. त्यानंतर Generate My Trip Plan दाबा.";
+  }
+
+  if (/payment|पेमेंट|पैसे/.test(q)) {
+    return "Payment Option मध्ये संपर्क क्रमांक आणि ईमेल पाहू शकता. या वेबसाइटवर ऑनलाइन पेमेंट चालू नाही.";
+  }
+
+  if (/contact|phone|email|संपर्क|फोन/.test(q)) {
+    return "Contact: 7030531761 | maharashtradarshan3@gmail.com";
+  }
+
+  if (/thank|धन्यवाद/.test(q)) {
+    return "तुमचे स्वागत आहे! तुमचा महाराष्ट्र प्रवास आनंददायी होवो.";
+  }
+
+  return "मी महाराष्ट्र पर्यटनाबद्दल मदत करू शकतो. Beaches, Hotels, Forts, Hill Stations, Temples किंवा Trip Planner याबद्दल प्रश्न विचारा.";
 }
 
-if (/beach|समुद्र|किनारा/.test(q)) {
-return "महाराष्ट्रातील सुंदर समुद्रकिनारे: अलिबाग, गणपतीपुळे, तारकर्ली, दिवेआगर आणि हरिहरेश्वर.";
-}
-
-if (/hotel|stay|हॉटेल|राहण्य/.test(q)) {
-return "Explore Places मध्ये Hotels बटन निवडा. तुमच्या आवडत्या शहरातील हॉटेल्स Google Maps वर पाहू शकता.";
-}
-
-if (/fort|किल्ला|किल्ले/.test(q)) {
-return "प्रसिद्ध किल्ले: रायगड, सिंहगड, प्रतापगड, शिवनेरी, लोहगड आणि पन्हाळा.";
-}
-
-if (/hill|station|डोंगर/.test(q)) {
-return "प्रसिद्ध हिल स्टेशन: महाबळेश्वर, पाचगणी, लोणावळा, माथेरान, भंडारदरा आणि आंबोली.";
-}
-
-if (/cave|लेणी|गुहा/.test(q)) {
-return "अजिंठा, वेरूळ आणि एलिफंटा लेणी महाराष्ट्रातील प्रसिद्ध ऐतिहासिक स्थळे आहेत.";
-}
-
-if (/waterfall|धबधबा/.test(q)) {
-return "ठोसेघर आणि वजराई हे महाराष्ट्रातील प्रसिद्ध धबधबे आहेत. सुरक्षित ठिकाणीच भेट द्या.";
-}
-
-if (/temple|मंदिर|दर्शन/.test(q)) {
-return "पंढरपूर, शिर्डी, त्र्यंबकेश्वर, तुळजापूर आणि कोल्हापूर महालक्ष्मी मंदिर प्रसिद्ध आहेत.";
-}
-
-if (/trip|plan|प्रवास|ट्रिप/.test(q)) {
-return "Smart Trip Planner मध्ये तारीख, दिवस आणि ठिकाणे निवडा. त्यानंतर Generate My Trip Plan दाबा.";
-}
-
-if (/payment|पेमेंट|पैसे/.test(q)) {
-return "Payment Option मध्ये आमचा संपर्क क्रमांक आणि ईमेल पाहू शकता. या वेबसाइटवर ऑनलाइन पेमेंट चालू नाही.";
-}
-
-if (/contact|phone|email|संपर्क|फोन/.test(q)) {
-return "Contact: 7030531761 | maharashtradarshan3@gmail.com";
-}
-
-if (/thank|धन्यवाद/.test(q)) {
-return "तुमचे स्वागत आहे! तुमचा महाराष्ट्र प्रवास आनंददायी होवो.";
-}
-
-return "मी महाराष्ट्र पर्यटनाबद्दल मदत करू शकतो. Beaches, Hotels, Forts, Hill Stations, Temples किंवा Trip Planner याबद्दल प्रश्न विचारा.";
-}
+// =================================
+// CHAT FORM
+// =================================
 
 document.getElementById("chatForm").onsubmit = event => {
-event.preventDefault();
+  event.preventDefault();
 
-const input = document.getElementById("chatInput");
-const question = input.value.trim();
+  const input = document.getElementById("chatInput");
+  const question = input.value.trim();
 
-if (!question) return;
+  if (!question) return;
 
-addMessage(question, "user");
-addMessage(chatbotAnswer(question), "bot");
+  addMessage(question, "user");
+  addMessage(chatbotAnswer(question), "bot");
 
-input.value = "";
+  input.value = "";
 };
 
 function addMessage(message, type) {
-const box = document.getElementById("chatMessages");
-const div = document.createElement("div");
+  const box = document.getElementById("chatMessages");
 
-div.className = type;
-div.textContent = message;
+  const div = document.createElement("div");
+  div.className = type;
+  div.textContent = message;
 
-box.appendChild(div);
-box.scrollTop = box.scrollHeight;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
 }
 
 // =================================
-// OTHER BUTTONS
+// CHAT FLOAT BUTTON
 // =================================
 
 document.getElementById("chatFloat").onclick = () => {
-document.getElementById("chatbot").scrollIntoView({
-behavior:"smooth"
-});
+  document.getElementById("chatbot").scrollIntoView({
+    behavior: "smooth"
+  });
 };
+
+// =================================
+// MOBILE MENU
+// =================================
 
 document.getElementById("menuBtn").onclick = () => {
-document.getElementById("nav").classList.toggle("open");
+  document.getElementById("nav").classList.toggle("open");
 };
 
-const contactToggle = document.getElementById("contactToggle");
-const contactDetails = document.getElementById("contactDetails");
+// =================================
+// CONTACT ME BUTTON
+// =================================
+
+const contactToggle =
+  document.getElementById("contactToggle");
+
+const contactDetails =
+  document.getElementById("contactDetails");
 
 contactToggle.addEventListener("click", () => {
   contactDetails.classList.toggle("hidden");
@@ -626,3 +740,7 @@ contactToggle.addEventListener("click", () => {
     contactToggle.textContent = "Hide Contact";
   }
 });
+
+// =================================
+// END - MAHARASHTRA DARSHAN
+// =================================
